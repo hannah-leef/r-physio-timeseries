@@ -1,0 +1,11 @@
+time_min,heart_rate,spo2,condition
+0,72,98,baseline
+1,73,98,baseline
+2,72,97,baseline
+3,74,98,baseline
+4,73,97,baseline
+0,80,97,stress
+1,85,96,stress
+2,90,96,stress
+3,95,95,stress
+4,100,95,stress

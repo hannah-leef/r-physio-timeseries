@@ -1,0 +1,43 @@
+---
+title: "Time-Series Analysis of Simulated Physiological Data"
+author: "Hannah Leef"
+output: html_document
+---
+
+```{r setup, message=FALSE}
+library(tidyverse)
+```
+## Background
+This project looks at a small simulated physiological dataset containing heart rate and oxygen saturation values over time. The data is synthetic/not real and was created to practice analysis workflows rather than to represent real patient data. My goal here is to explore how simple time-series data can be summarized and visualized in R using standard tools.
+
+## Loading The Data:
+```{r}
+physio_data <- read_csv("data/heart_rate_data.csv")
+head(physio_data)
+```
+## Summary Stats:
+To get a basic sense of the data, I calculated summary statistics for heart rate and oxygen saturation grouped by condition.
+```{r}
+physio_data %>%
+  group_by(condition) %>%
+  summarise(
+    mean_heart_rate = mean(heart_rate),
+    sd_heart_rate = sd(heart_rate),
+    mean_spo2 = mean(spo2)
+  )
+```
+## Heart Rate Over time:
+```{r}
+ggplot(physio_data, aes(x = time_min, y = heart_rate, color = condition)) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  labs(
+    title = "Heart Rate Over Time",
+    x = "Time (minutes)",
+    y = "Heart Rate (bpm)"
+  ) +
+  theme_minimal()
+```
+
+## Interpretation:
+Heart rate remains relatively stable during the baseline condition, while it increases and becomes more variable during the stress condition. This pattern matches expected physiological responses and shows how time-series data can be used to compare different conditions over time.
